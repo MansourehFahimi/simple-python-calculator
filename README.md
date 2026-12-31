@@ -28,7 +28,7 @@ It improves upon the basic version by offering a cleaner layout and extra functi
   - Multiplication (*)
   - Division (/)
   - Square Root (√)
-  - Percentage (%)
+  - Modulo / remainder (%)
   - Clear (C)
   - Decimal point (.)
   - Equals (=)
@@ -45,6 +45,18 @@ It improves upon the basic version by offering a cleaner layout and extra functi
 - Python 3.12
 - Tkinter
 - Math Library
+
+## Run locally
+
+Python 3.12 (or a compatible Python 3 version) is required. From the repository root:
+
+```bash
+python3 calculator.py
+python3 GUI_Calculator.py
+python3 -m unittest discover -s tests -v
+```
+
+The GUI requires Tkinter. Arithmetic expressions support numeric literals, parentheses and basic operators without executing Python code. Invalid expressions display an error. The `%` operator returns the remainder, not a percentage conversion.
 
 # Author
 Mansoureh Fahimi
