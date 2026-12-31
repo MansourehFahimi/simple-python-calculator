@@ -1,16 +1,18 @@
 import tkinter as tk
 import math
 
+from arithmetic import evaluate_expression
+
 def click(event):
     text = event.widget["text"]
     current = str(entry.get())
 
     if text == "=":
         try:
-            result = str(eval(current))
+            result = str(evaluate_expression(current))
             entry.delete(0, tk.END)
             entry.insert(tk.END, result)
-        except:
+        except (ArithmeticError, ValueError, SyntaxError):
             entry.delete(0, tk.END)
             entry.insert(tk.END, "Error")
     elif text == "C":
@@ -25,7 +27,7 @@ def click(event):
                 result = math.sqrt(number)
                 entry.delete(0, tk.END)
                 entry.insert(tk.END, str(result))
-        except:
+        except (ArithmeticError, ValueError, SyntaxError):
             entry.delete(0, tk.END)
             entry.insert(tk.END, "Error")
     else:
